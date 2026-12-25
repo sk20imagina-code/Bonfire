@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f0e6">
+    <meta name="description" content="Bonfire 2026 — Three Days. One Spark. Infinite Possibilities. December 25–27, 2026.">
+    <title>Bonfire 2026 — Tech meets culture</title>
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='logo.png') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Lilita+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="Bonfire 2026 home">
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="" class="brand-mark">
+        <span>BONFIRE<span class="brand-year">26</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#companies">Companies</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#ticket">Your pass</a>
+      </nav>
+      <a class="header-cta" href="#ticket">Get your pass <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="live-dot"></span> Beyond Boundaries · 2026</p>
+          <h1 class="bonfire-lilita">Three Days.<br>One Spark. <span>Infinite Possibilities.</span></h1>
+          <p class="hero-description">Big ideas, new perspectives, and the kind of energy that only happens when we come together.</p>
+          <div class="hero-actions">
+            <a class="button button-dark" href="#ticket">Make your pass <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#schedule">Explore the program <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero-date">
+            <span class="date-icon" aria-hidden="true">✳</span>
+            <span><strong>25—27 December, 2026</strong><small>Three Days. One Spark. Infinite Possibilities.</small></span>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Bonfire 2026 event logo">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="sun-disc"></div>
+          <img src="{{ url_for('static', filename='logo.png') }}" alt="Bonfire 2026" class="hero-logo">
+          <span class="art-caption caption-top">Light Up Ideas</span>
+          <span class="art-caption caption-bottom">25°—27° / DEC</span>
+          <span class="spark spark-one" aria-hidden="true">✳</span>
+          <span class="spark spark-two" aria-hidden="true">✦</span>
+          <span class="art-stamp">3<br><small>DAYS</small></span>
+        </div>
+        <div class="hero-footer"><span>MAKE ROOM FOR THE UNEXPECTED</span><span>SCROLL TO EXPLORE ↓</span></div>
+      </section>
+
+      <section class="companies-section" id="companies">
+        <div class="section-wrap">
+          <div class="partners-heading">
+            <div>
+              <p class="section-label">The people behind the spark</p>
+              <h2>Companies <span>at Bonfire.</span></h2>
+            </div>
+          </div>
+          <div class="logo-grid" aria-label="Bonfire company logos">
+            {% for company in companies %}
+              <div class="company-logo" style="--logo-width: {{ company.width }}px; --logo-height: {{ company.height }}px;">
+                <img src="{{ url_for('static', filename=company.logo) }}" alt="{{ company.name }}" loading="lazy">
+              </div>
+            {% endfor %}
+          </div>
+          <div class="partner-cluster">
+            <div class="partner-heading-row">
+              <div class="partner-copy">
+                <h3>Special Invitee</h3></div>
+              </div>
+            </div>
+            <div class="partner-logo-grid" aria-label="Bonfire partner logos">
+              {% for partner in partners %}
+                <div class="partner-logo" style="--logo-width: {{ partner.width }}px; --logo-height: {{ partner.height }}px;">
+                  <img src="{{ url_for('static', filename=partner.logo) }}" alt="{{ partner.name }}" loading="lazy">
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="schedule-section" id="schedule">
+        <div class="section-wrap">
+          <div class="partners-heading schedule-heading">
+            <div>
+              <p class="section-label">Three Days. One Spark. Infinite Possibilities.</p>
+              <h2>Find your <span>next spark.</span></h2>
+            </div>
+            <p class="section-note">Explore the activities, places, and times<br>for 25—27 December, 2026.</p>
+          </div>
+          <div class="schedule-days">
+            {% for day, date in day_dates.items() %}
+              {% set day_events = schedule | selectattr("Day", "equalto", day) | list %}
+              <article class="schedule-day">
+                <header class="schedule-day-header">
+                  <span class="schedule-day-number">DAY 0{{ loop.index }}</span>
+                  <span class="schedule-day-date">{{ date }} · 2026</span>
+                  <h3>{{ day_events[0]["Day Theme"] }}</h3>
+                </header>
+                <ol class="schedule-events">
+                  {% for event in day_events %}
+                    <li class="schedule-event">
+                      <time>{{ event["Time"] }}</time>
+                      <div class="schedule-event-copy">
+                        <h4>{{ event["Session / Activity"] }}</h4>
+                        <p>{{ event["Key Details"] }}</p>
+                        <span class="schedule-location">{{ event["Zone"] }}</span>
+                      </div>
+                    </li>
+                  {% endfor %}
+                </ol>
+              </article>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+
+      <section class="ticket-section" id="ticket">
+        <div class="section-wrap">
+          <div class="section-kicker"><span>03</span> YOUR BONFIRE PASS</div>
+          <div class="ticket-heading">
+            <div>
+              <p class="section-label">Make it yours</p>
+              <h2>Your name belongs<br><span>around this fire.</span></h2>
+            </div>
+          </div>
+          <div class="ticket-builder">
+            <form class="ticket-form" id="ticket-form" action="/create-pass">
+              <label class="field">
+                <span>Your name</span>
+                <input name="name" type="text" autocomplete="name" placeholder="How should we call you?" required maxlength="48">
+              </label>
+              <label class="field">
+                <span>Email address</span>
+                <input name="email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="100">
+              </label>
+              <fieldset class="day-selector" aria-describedby="days-error">
+                <legend>Choose your event days <small>Select one or more</small></legend>
+                <div class="day-options">
+                  {% for day in event_days %}
+                    <label class="day-option">
+                      <input type="checkbox" name="days" value="{{ day.key }}" data-number="{{ day.number }}" data-title="{{ day.title }}" data-date="{{ day.date }}" data-weekday="{{ day.weekday }}">
+                      <span>
+                        <b>DAY {{ day.number }}</b>
+                        <strong>{{ day.title }}</strong>
+                        <small>{{ day.weekday }} · {{ day.date }}</small>
+                      </span>
+                    </label>
+                  {% endfor %}
+                </div>
+                <p class="day-error" id="days-error" role="alert" aria-live="polite"></p>
+              </fieldset>
+              <div class="form-row">
+                <label class="field">
+                  <span>Age</span>
+                  <input name="age" type="number" min="1" max="120" placeholder="Your age" required>
+                </label>
+                <label class="field">
+                  <span>Pass type</span>
+                  <select name="passType" required>
+                    <option value="Attendee">Attendee</option>
+                    <option value="Media">Media</option>
+                    <option value="Partner">Partner</option>
+                    <option value="Exhibitor">Exhibitor</option>
+                    <option value="Volunteers">Volunteers</option>
+                  </select>
+                </label>
+              </div>
+              <div class="pass-extra-fields">
+                <label class="field" data-pass-field="Media" hidden>
+                  <span>Media outlet name</span>
+                  <input name="outletName" type="text" maxlength="100">
+                </label>
+                <label class="field" data-pass-field="Partner" hidden>
+                  <span>Partner name</span>
+                  <input name="partnerName" type="text" maxlength="100">
+                </label>
+                <label class="field" data-pass-field="Partner" hidden>
+                  <span>Partner contact email</span>
+                  <input name="partnerEmail" type="email" autocomplete="off" maxlength="100">
+                  <small class="field-hint">Used for registration only; not shown on your pass.</small>
+                </label>
+                <label class="field" data-pass-field="Exhibitor" hidden>
+                  <span>Company name</span>
+                  <input name="companyName" type="text" maxlength="100">
+                </label>
+                <label class="field" data-pass-field="Exhibitor" hidden>
+                  <span>Company contact email</span>
+                  <input name="companyEmail" type="email" autocomplete="off" maxlength="100">
+                  <small class="field-hint">Used for registration only; not shown on your pass.</small>
+                </label>
+              </div>
+              <button class="button button-dark generate-button" type="submit">Create my pass <span aria-hidden="true">↗</span></button>
+              <p class="form-privacy">Your pass and the schedule for your selected days will be emailed to you. Your details are not saved.</p>
+              <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+            </form>
+
+            <div class="ticket-preview-wrap">
+              <div class="ticket-preview" id="ticket-preview" aria-live="polite" data-venue="{{ venue_name }}" data-city="{{ city }}">
+                <div class="ticket-preview-top">
+                  <div>
+                    <div class="ticket-brand"><img src="{{ url_for('static', filename='logo.png') }}" alt=""><span>BONFIRE 2026</span></div>
+                    <p class="ticket-tagline">Ignite. Connect. Celebrate.</p>
+                  </div>
+                  <span class="pass-type" id="preview-pass-type">DAY PASS</span>
+                </div>
+                <div class="ticket-preview-body">
+                  <span class="ticket-overline">ATTENDEE</span>
+                  <h3 id="preview-name">Your name goes here</h3>
+                  <div class="ticket-affiliation" id="preview-affiliation" hidden>
+                    <span id="preview-affiliation-label"></span>
+                    <b id="preview-affiliation-name"></b>
+                  </div>
+                  <div class="ticket-fields">
+                    <div><span>AGE</span><b id="preview-age">—</b></div>
+                    <div><span>VENUE</span><b>{{ venue_name }}</b></div>
+                    <div><span>CITY</span><b>{{ city }}</b></div>
+                  </div>
+                  <div class="ticket-days">
+                    <span>VALID DAYS</span>
+                    <ul id="preview-days"><li>Select at least one event day</li></ul>
+                  </div>
+                  <div class="ticket-pass-id"><span>PASS ID</span><b id="preview-pass-id">Created with your pass</b></div>
+                </div>
+                <div class="ticket-preview-bottom"><span>SELECTED-DAY ENTRY PASS</span><span>BONFIRE 2026</span></div>
+              </div>
+              <button class="button button-light download-button" id="download-ticket" type="button">Download your pass <span aria-hidden="true">↓</span></button>
+              <p class="preview-hint">Your pass preview updates as you fill in the form.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="closing">
+        <span class="closing-flame" aria-hidden="true">✳</span>
+        <p>See you <span>around the fire.</span></p>
+        <span class="closing-date">25—27 DECEMBER · 2026</span>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#home"><span>BONFIRE<span class="brand-year">26</span></span></a>
+      <span>Three Days. One Spark. Infinite Possibilities.</span>
+      <a href="#home">BACK TO TOP ↑</a>
+    </footer>
+  </body>
+</html>

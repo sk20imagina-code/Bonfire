@@ -1,0 +1,33 @@
+# Put logo files in static/ and set their displayed width and height in pixels.
+companies:
+  - name: Sarvam AI
+    logo: sarvam-ai.png
+    width: 250
+    height: 120
+  - name: Skyroot Aerospace
+    logo: Skyroot_Logo.svg
+    width: 220
+    height: 90
+  - name: Snitch
+    logo: snitch.png
+    width: 250
+    height: 100
+partners:
+  - name: Zerodha
+    logo: Zerodha_logo.webp
+    width: 250
+    height: 70
+  - name: Zoho 
+    logo: ZOHO_logo.webp
+    width: 250
+    height: 70
+  - name: Jio
+    logo: jio.webp
+    width: 250
+    height: 70
+  - name: ycombinator
+    logo: ycombinator.png
+    width: 250
+    height: 70
+
+  
